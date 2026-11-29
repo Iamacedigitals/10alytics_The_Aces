@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+:root {
+  --brand-orange: #D96B0F;
+  --brand-orange-dark: #B95708;
+  --brand-orange-soft: #FFF3E6;
+  --canvas: #F8F9FA;
+}
+
+body {
+  background-color: var(--canvas);
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
+}
+
+input[type="range"] {
+  accent-color: #D96B0F;
+}
