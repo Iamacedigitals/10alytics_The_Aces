@@ -1,0 +1,189 @@
+file,column,unit,meaning_and_how_calculated
+country_all_findings_1_26.csv,country_id,id,"Country key (1 to 32), same as country.csv."
+country_all_findings_1_26.csv,iso3,text,ISO 3166-1 alpha-3 country code.
+country_all_findings_1_26.csv,country_name,text,Country name.
+country_all_findings_1_26.csv,income_group,text,"World Bank income group (original, from country.csv)."
+country_all_findings_1_26.csv,who_region,text,"WHO region (original, from country.csv)."
+country_all_findings_1_26.csv,is_oecd_member,TRUE/FALSE,"OECD or EU member (original, from country.csv)."
+country_all_findings_1_26.csv,is_eu_member,TRUE/FALSE,"OECD or EU member (original, from country.csv)."
+country_all_findings_1_26.csv,healthcare_model,text,Editorial healthcare financing label (original). Descriptive only.
+country_all_findings_1_26.csv,population_millions,million,Country population 2023 (original). Used as the weight for all weighted averages.
+country_all_findings_1_26.csv,beds_per_1000_base,"beds per 1,000","Baseline hospital beds per 1,000 people. Baseline = mean of the eight quarters 2018 Q1 to 2019 Q4 (2020 Q1 excluded) of the population-weighted country value."
+country_all_findings_1_26.csv,icu_occupancy_pct_base,%,Baseline ICU occupancy. Baseline = mean of the eight quarters 2018 Q1 to 2019 Q4 (2020 Q1 excluded) of the population-weighted country value.
+country_all_findings_1_26.csv,ed_4hr_pct_base,%,Baseline share of ED patients seen within 4 hours. Baseline = mean of the eight quarters 2018 Q1 to 2019 Q4 (2020 Q1 excluded) of the population-weighted country value.
+country_all_findings_1_26.csv,elective_wait_weeks_base,weeks,Baseline median elective wait. Baseline = mean of the eight quarters 2018 Q1 to 2019 Q4 (2020 Q1 excluded) of the population-weighted country value.
+country_all_findings_1_26.csv,excess_mortality_per_100k_base,per 100k per quarter,Baseline excess deaths. Baseline = mean of the eight quarters 2018 Q1 to 2019 Q4 (2020 Q1 excluded) of the population-weighted country value.
+country_all_findings_1_26.csv,avg_length_of_stay_days_base,days,Baseline average length of stay. Baseline = mean of the eight quarters 2018 Q1 to 2019 Q4 (2020 Q1 excluded) of the population-weighted country value.
+country_all_findings_1_26.csv,respiratory_illness_pct_base,%,Baseline respiratory illness consultations. Baseline = mean of the eight quarters 2018 Q1 to 2019 Q4 (2020 Q1 excluded) of the population-weighted country value.
+country_all_findings_1_26.csv,readmission_30d_pct_base,%,Baseline 30-day emergency readmissions. Baseline = mean of the eight quarters 2018 Q1 to 2019 Q4 (2020 Q1 excluded) of the population-weighted country value.
+country_all_findings_1_26.csv,icu_acute_mean,%,Mean ICU occupancy over the six acute-phase quarters (2020 Q2 to 2021 Q3).
+country_all_findings_1_26.csv,los_acute_mean,days,Mean length of stay over the six acute-phase quarters.
+country_all_findings_1_26.csv,ed_acute_trough,%,Lowest ED 4-hour % in any acute-phase quarter (always 2021 Q3).
+country_all_findings_1_26.csv,resp_acute_peak,%,Highest respiratory illness % in any acute-phase quarter.
+country_all_findings_1_26.csv,elective_acute_peak,weeks,Highest elective wait in any acute-phase quarter.
+country_all_findings_1_26.csv,f01_icu_shock_pp,pp,Finding 1. icu_acute_mean minus icu_occupancy_pct_base.
+country_all_findings_1_26.csv,f02_ed_shock_pp,pp,Finding 2. ed_acute_trough minus ed_4hr_pct_base. Negative = fell below normal.
+country_all_findings_1_26.csv,f03_resp_shock_ratio,ratio,Finding 3. resp_acute_peak divided by respiratory_illness_pct_base. 1.25 = peak 25% above normal.
+country_all_findings_1_26.csv,f04_cum_excess_mortality_per100k,per 100k,Finding 4. Sum of excess deaths per 100k over the six acute quarters.
+country_all_findings_1_26.csv,f05_los_shock_days,days,Finding 5. los_acute_mean minus avg_length_of_stay_days_base.
+country_all_findings_1_26.csv,f06_elective_wait_shock_weeks,weeks,Finding 6. elective_acute_peak minus elective_wait_weeks_base.
+country_all_findings_1_26.csv,f07_burnout_chg_2019_2020,index points,"Finding 7. Burnout index (country, population-weighted) in the 2020 survey minus the 2019 survey."
+country_all_findings_1_26.csv,f07_burnout_chg_2019_2021_recovery,index points,Finding 7. Burnout 2021 survey minus 2019. The 2021 survey falls in the Recovery phase.
+country_all_findings_1_26.csv,f07_vacancy_chg_2019_2020,pp,Finding 7. Vacancy rate 2020 survey minus 2019.
+country_all_findings_1_26.csv,f07_vacancy_chg_2019_2021_recovery,pp,Finding 7. Vacancy rate 2021 survey minus 2019 (Recovery phase).
+country_all_findings_1_26.csv,f08_icu_peak_quarter,quarter,Finding 8. Acute-phase quarter with the highest ICU occupancy.
+country_all_findings_1_26.csv,f09_ed_trough_quarter,quarter,Finding 9. Acute-phase quarter with the lowest ED %. Always 2021 Q3.
+country_all_findings_1_26.csv,f10_excess_mortality_peak_quarter,quarter,Finding 10. Acute-phase quarter with the highest excess mortality.
+country_all_findings_1_26.csv,f09_check_ed_trough_quarter_all_quarters,quarter,Check column (not an agreed finding). Quarter with the lowest ED % across all 28 quarters.
+country_all_findings_1_26.csv,f09_check_ed_trough_value_all_quarters,%,Check column. The lowest ED % across all 28 quarters.
+country_all_findings_1_26.csv,r_lag0,correlation r,"Pearson correlation between ICU occupancy k quarters earlier (k = 0, 1, 2) and excess mortality, over the six acute quarters."
+country_all_findings_1_26.csv,r_lag1,correlation r,"Pearson correlation between ICU occupancy k quarters earlier (k = 0, 1, 2) and excess mortality, over the six acute quarters."
+country_all_findings_1_26.csv,r_lag2,correlation r,"Pearson correlation between ICU occupancy k quarters earlier (k = 0, 1, 2) and excess mortality, over the six acute quarters."
+country_all_findings_1_26.csv,f11_best_lag_quarters,quarters,"Finding 11. The lag (0, 1 or 2) with the highest correlation."
+country_all_findings_1_26.csv,f11_best_r,correlation r,Finding 11. The correlation at the best lag. Based on only six quarters.
+country_all_findings_1_26.csv,f12_bed_headroom_beds_per_1000,"beds per 1,000",Finding 12. Equal to beds_per_1000_base.
+country_all_findings_1_26.csv,f13_icu_headroom_pp,pp,Finding 13. 100 minus icu_occupancy_pct_base.
+country_all_findings_1_26.csv,f14_ed_headroom_baseline_ed_pct,%,Finding 14. Equal to ed_4hr_pct_base.
+country_all_findings_1_26.csv,f15_doctors_per_1000_2018,"per 1,000","Finding 15. Doctors per 1,000 in the 2018 survey (population-weighted over regions)."
+country_all_findings_1_26.csv,f15_nurses_per_1000_2018,"per 1,000","Finding 15. Nurses and midwives per 1,000 in the 2018 survey."
+country_all_findings_1_26.csv,f15_vacancy_rate_2018,%,Finding 15. Vacancy rate in the 2018 survey.
+country_all_findings_1_26.csv,c_icu_pct,% of room lost,"ICU component of the score = (icu_acute_mean - baseline) / max(100 - baseline, 10), x 100."
+country_all_findings_1_26.csv,c_ed_pct,% of normal lost,"ED component = (ed_4hr_pct_base - ed_acute_trough) / ed_4hr_pct_base, x 100."
+country_all_findings_1_26.csv,c_los_pct,% change,"Length of stay component = (los_acute_mean - baseline) / baseline, x 100."
+country_all_findings_1_26.csv,f16_absorption_score_pct,%,"Finding 16. ABSORPTION SCORE = average of c_icu_pct, c_ed_pct and c_los_pct. Lower = the pandemic took less. Staff and spending are NOT included."
+country_all_findings_1_26.csv,f16_score_sensitivity_ed_all_quarters,%,Sensitivity: same score but the ED component uses the lowest ED value in any quarter.
+country_all_findings_1_26.csv,f17_rank_in_income_group,rank,Finding 17. Rank of the score within the income group (1 = best).
+country_all_findings_1_26.csv,f17_group_size,countries,Number of countries in the income group.
+country_all_findings_1_26.csv,f16_overall_rank,rank,"Rank of the score among all 32 countries (1 = best, lowest score)."
+country_all_findings_1_26.csv,icu_acute_peak,%,Highest ICU occupancy in any acute-phase quarter (population-weighted country value).
+country_all_findings_1_26.csv,f19_icu_share_reversed,ratio,Finding 19. (ICU peak - mean of 2024 Q1-Q4) / (ICU peak - baseline). 1 = back to baseline; above 1 = ended below baseline.
+country_all_findings_1_26.csv,f19_icu_flag,text,'no shock' if the ICU peak did not exceed baseline; otherwise blank.
+country_all_findings_1_26.csv,f20_ed_share_reversed_A,ratio,"Finding 20, version A: (mean of 2024 Q1-Q4 - acute-phase trough) / (baseline - acute-phase trough). Can be negative."
+country_all_findings_1_26.csv,f20_ed_share_reversed_B,ratio,"Finding 20, version B: same but measured from the lowest ED value in any quarter."
+country_all_findings_1_26.csv,f20_ed_share_reversed,ratio,Finding 20 used in the results. Equal to version B (provisional choice).
+country_all_findings_1_26.csv,f21_icu_return_q,quarters,Finding 21. Quarters after 2021 Q3 until the measure is first within 5% of baseline (1 = 2021 Q4). Blank = not by 2024 Q4.
+country_all_findings_1_26.csv,f21_icu_sustained_q,quarters,First quarter after 2021 Q3 from which the measure stays within 5% of baseline through 2024 Q4. Blank = never.
+country_all_findings_1_26.csv,f21_ed_return_q,quarters,Finding 21. Quarters after 2021 Q3 until the measure is first within 5% of baseline (1 = 2021 Q4). Blank = not by 2024 Q4.
+country_all_findings_1_26.csv,f21_ed_sustained_q,quarters,First quarter after 2021 Q3 from which the measure stays within 5% of baseline through 2024 Q4. Blank = never.
+country_all_findings_1_26.csv,f21_resp_return_q,quarters,Finding 21. Quarters after 2021 Q3 until the measure is first within 5% of baseline (1 = 2021 Q4). Blank = not by 2024 Q4.
+country_all_findings_1_26.csv,f21_resp_sustained_q,quarters,First quarter after 2021 Q3 from which the measure stays within 5% of baseline through 2024 Q4. Blank = never.
+country_all_findings_1_26.csv,absorbed_flag,0/1,1 if the absorption score is at or below the median of the 32 countries (provisional rule).
+country_all_findings_1_26.csv,recovered_flag,0/1,1 if both ICU and ED reversal shares are at least 0.80 (provisional rule).
+country_all_findings_1_26.csv,f22_recovery_class,text,Finding 22 under the PROVISIONAL rule: absorbed and recovered / absorbed but slow to recover / not recovered.
+country_all_findings_1_26.csv,x1_icu_breach_85,0/1,1 if the acute-phase ICU peak reached 85% or more.
+country_all_findings_1_26.csv,f21_icu_returned,0/1,1 if the measure was within 5% of baseline at some point by 2024 Q4.
+country_all_findings_1_26.csv,f21_ed_returned,0/1,1 if the measure was within 5% of baseline at some point by 2024 Q4.
+country_all_findings_1_26.csv,f21_resp_returned,0/1,1 if the measure was within 5% of baseline at some point by 2024 Q4.
+country_all_findings_1_26.csv,x1_extra_icu_capacity_pct_to_hold_85,%,"Extra ICU capacity needed to keep the peak at 85%: (icu_acute_peak / 85 - 1) x 100, floor 0."
+country_all_findings_1_26.csv,x1_quarters_at_or_above_85,quarters,Number of acute-phase quarters with ICU occupancy at or above 85%.
+country_all_findings_1_26.csv,eu_oecd_group,text,EU member / OECD member (not EU) / Neither. Derived from is_eu_member and is_oecd_member.
+country_all_findings_1_26.csv,f26_spend_per_capita_2019_usd,USD per person,"Finding 26. Health spending per person in 2019, population-weighted over regions, mean of the four 2019 quarters. All health spending, not ICU-specific."
+country_all_findings_1_26.csv,f22_class_S3,text,Alternative class: ICU reversal at least 0.80 and ED reversal at or above the median (four classes).
+country_quarter_series.csv,country_id,id,"Country key (1 to 32), same as country.csv."
+country_quarter_series.csv,date_id,id,Quarter key: 1 = 2018 Q1 ... 28 = 2024 Q4.
+country_quarter_series.csv,beds_per_1000,as in data dictionary,In country_quarter_series.csv: population-weighted average of the country's regions for that quarter. Meaning as in the original DATA_DICTIONARY.
+country_quarter_series.csv,icu_occupancy_pct,as in data dictionary,In country_quarter_series.csv: population-weighted average of the country's regions for that quarter. Meaning as in the original DATA_DICTIONARY.
+country_quarter_series.csv,ed_4hr_pct,as in data dictionary,In country_quarter_series.csv: population-weighted average of the country's regions for that quarter. Meaning as in the original DATA_DICTIONARY.
+country_quarter_series.csv,elective_wait_weeks,as in data dictionary,In country_quarter_series.csv: population-weighted average of the country's regions for that quarter. Meaning as in the original DATA_DICTIONARY.
+country_quarter_series.csv,excess_mortality_per_100k,as in data dictionary,In country_quarter_series.csv: population-weighted average of the country's regions for that quarter. Meaning as in the original DATA_DICTIONARY.
+country_quarter_series.csv,avg_length_of_stay_days,as in data dictionary,In country_quarter_series.csv: population-weighted average of the country's regions for that quarter. Meaning as in the original DATA_DICTIONARY.
+country_quarter_series.csv,respiratory_illness_pct,as in data dictionary,In country_quarter_series.csv: population-weighted average of the country's regions for that quarter. Meaning as in the original DATA_DICTIONARY.
+country_quarter_series.csv,readmission_30d_pct,as in data dictionary,In country_quarter_series.csv: population-weighted average of the country's regions for that quarter. Meaning as in the original DATA_DICTIONARY.
+country_quarter_series.csv,iso3,text,ISO 3166-1 alpha-3 country code.
+country_quarter_series.csv,country_name,text,Country name.
+country_quarter_series.csv,income_group,text,"World Bank income group (original, from country.csv)."
+country_quarter_series.csv,who_region,text,"WHO region (original, from country.csv)."
+country_quarter_series.csv,year_quarter,text,"Quarter label, for example 2020 Q2."
+absorption_rating_1_to_10.csv,country_name,text,Country name.
+absorption_rating_1_to_10.csv,iso3,text,ISO 3166-1 alpha-3 country code.
+absorption_rating_1_to_10.csv,income_group,text,"World Bank income group (original, from country.csv)."
+absorption_rating_1_to_10.csv,who_region,text,"WHO region (original, from country.csv)."
+absorption_rating_1_to_10.csv,c_icu_pct,% of room lost,"ICU component of the score = (icu_acute_mean - baseline) / max(100 - baseline, 10), x 100."
+absorption_rating_1_to_10.csv,c_ed_pct,% of normal lost,"ED component = (ed_4hr_pct_base - ed_acute_trough) / ed_4hr_pct_base, x 100."
+absorption_rating_1_to_10.csv,c_los_pct,% change,"Length of stay component = (los_acute_mean - baseline) / baseline, x 100."
+absorption_rating_1_to_10.csv,f16_absorption_score_pct,%,"Finding 16. ABSORPTION SCORE = average of c_icu_pct, c_ed_pct and c_los_pct. Lower = the pandemic took less. Staff and spending are NOT included."
+absorption_rating_1_to_10.csv,absorption_rating_1_to_10,1 to 10,"ABSORPTION RATING = 1 + 9 x (worst score - country score) / (worst score - best score), rounded to 1 decimal. 10 = best of the 32, 1 = weakest. Relative scale."
+absorption_rating_1_to_10.csv,rating_band,text,"Weak (1.0 to 4.0), Moderate (4.1 to 7.0), Strong (7.1 to 10.0). Cut-offs are our choice."
+absorption_rating_1_to_10.csv,overall_rank,rank,"Rank of the score among all 32 countries (1 = best, lowest score)."
+absorption_rating_1_to_10.csv,f17_rank_in_income_group,rank,Finding 17. Rank of the score within the income group (1 = best).
+absorption_rating_1_to_10.csv,rating_extended_check,1 to 10,Robustness check: rating from equal-weight z-scores of five measures (the three components plus excess deaths and elective wait shock).
+handoff_section4.csv,country_name,text,Country name.
+handoff_section4.csv,iso3,text,ISO 3166-1 alpha-3 country code.
+handoff_section4.csv,income_group,text,"World Bank income group (original, from country.csv)."
+handoff_section4.csv,who_region,text,"WHO region (original, from country.csv)."
+handoff_section4.csv,f16_absorption_score_pct,%,"Finding 16. ABSORPTION SCORE = average of c_icu_pct, c_ed_pct and c_los_pct. Lower = the pandemic took less. Staff and spending are NOT included."
+handoff_section4.csv,absorption_rating_1_to_10,1 to 10,"ABSORPTION RATING = 1 + 9 x (worst score - country score) / (worst score - best score), rounded to 1 decimal. 10 = best of the 32, 1 = weakest. Relative scale."
+handoff_section4.csv,f17_rank_in_income_group,rank,Finding 17. Rank of the score within the income group (1 = best).
+handoff_section4.csv,f22_recovery_class,text,Finding 22 under the PROVISIONAL rule: absorbed and recovered / absorbed but slow to recover / not recovered.
+handoff_section4.csv,f01_icu_shock_pp,pp,Finding 1. icu_acute_mean minus icu_occupancy_pct_base.
+handoff_section4.csv,f02_ed_shock_pp,pp,Finding 2. ed_acute_trough minus ed_4hr_pct_base. Negative = fell below normal.
+handoff_section4.csv,f03_resp_shock_ratio,ratio,Finding 3. resp_acute_peak divided by respiratory_illness_pct_base. 1.25 = peak 25% above normal.
+handoff_section4.csv,f04_cum_excess_mortality_per100k,per 100k,Finding 4. Sum of excess deaths per 100k over the six acute quarters.
+handoff_section4.csv,f05_los_shock_days,days,Finding 5. los_acute_mean minus avg_length_of_stay_days_base.
+handoff_section4.csv,f06_elective_wait_shock_weeks,weeks,Finding 6. elective_acute_peak minus elective_wait_weeks_base.
+handoff_section4.csv,f07_burnout_chg_2019_2020,index points,"Finding 7. Burnout index (country, population-weighted) in the 2020 survey minus the 2019 survey."
+handoff_section4.csv,f07_burnout_chg_2019_2021_recovery,index points,Finding 7. Burnout 2021 survey minus 2019. The 2021 survey falls in the Recovery phase.
+handoff_section4.csv,f07_vacancy_chg_2019_2020,pp,Finding 7. Vacancy rate 2020 survey minus 2019.
+handoff_section4.csv,f07_vacancy_chg_2019_2021_recovery,pp,Finding 7. Vacancy rate 2021 survey minus 2019 (Recovery phase).
+handoff_section4.csv,f08_icu_peak_quarter,quarter,Finding 8. Acute-phase quarter with the highest ICU occupancy.
+handoff_section4.csv,f09_ed_trough_quarter,quarter,Finding 9. Acute-phase quarter with the lowest ED %. Always 2021 Q3.
+handoff_section4.csv,f09_check_ed_trough_quarter_all_quarters,quarter,Check column (not an agreed finding). Quarter with the lowest ED % across all 28 quarters.
+handoff_section4.csv,f10_excess_mortality_peak_quarter,quarter,Finding 10. Acute-phase quarter with the highest excess mortality.
+handoff_section4.csv,f11_best_lag_quarters,quarters,"Finding 11. The lag (0, 1 or 2) with the highest correlation."
+handoff_section4.csv,f11_best_r,correlation r,Finding 11. The correlation at the best lag. Based on only six quarters.
+handoff_section4.csv,f12_bed_headroom_beds_per_1000,"beds per 1,000",Finding 12. Equal to beds_per_1000_base.
+handoff_section4.csv,f13_icu_headroom_pp,pp,Finding 13. 100 minus icu_occupancy_pct_base.
+handoff_section4.csv,f14_ed_headroom_baseline_ed_pct,%,Finding 14. Equal to ed_4hr_pct_base.
+handoff_section4.csv,f15_doctors_per_1000_2018,"per 1,000","Finding 15. Doctors per 1,000 in the 2018 survey (population-weighted over regions)."
+handoff_section4.csv,f15_nurses_per_1000_2018,"per 1,000","Finding 15. Nurses and midwives per 1,000 in the 2018 survey."
+handoff_section4.csv,f15_vacancy_rate_2018,%,Finding 15. Vacancy rate in the 2018 survey.
+top10_icu_ed_capacity_spend.csv,icu_shock_rank,rank,"Rank by ICU occupancy rise (finding 1), 1 = biggest rise. Table covers the top ten."
+top10_icu_ed_capacity_spend.csv,country_name,text,Country name.
+top10_icu_ed_capacity_spend.csv,income_group,text,"World Bank income group (original, from country.csv)."
+top10_icu_ed_capacity_spend.csv,icu_before_pct,%,Before = mean of 2018 Q1 to 2019 Q4 (population-weighted country value).
+top10_icu_ed_capacity_spend.csv,ed_before_pct,%,Before = mean of 2018 Q1 to 2019 Q4 (population-weighted country value).
+top10_icu_ed_capacity_spend.csv,spend_before_usd,USD per person per year,Total health spending per person before and during. NOT ICU-specific; the data has no ICU spending.
+top10_icu_ed_capacity_spend.csv,beds_per_1000_before,"beds per 1,000","Population-weighted beds per 1,000, before and during."
+top10_icu_ed_capacity_spend.csv,beds_before,number of beds,"beds per 1,000 x population in thousands, summed over regions, averaged over the quarters."
+top10_icu_ed_capacity_spend.csv,icu_during_pct,%,During = mean of 2020 Q2 to 2021 Q3 (acute phase).
+top10_icu_ed_capacity_spend.csv,ed_during_pct,%,During = mean of 2020 Q2 to 2021 Q3 (acute phase).
+top10_icu_ed_capacity_spend.csv,spend_during_usd,USD per person per year,Total health spending per person before and during. NOT ICU-specific; the data has no ICU spending.
+top10_icu_ed_capacity_spend.csv,beds_per_1000_during,"beds per 1,000","Population-weighted beds per 1,000, before and during."
+top10_icu_ed_capacity_spend.csv,beds_during,number of beds,"beds per 1,000 x population in thousands, summed over regions, averaged over the quarters."
+top10_icu_ed_capacity_spend.csv,icu_peak_during_pct,%,Highest acute-phase quarter ICU occupancy.
+top10_icu_ed_capacity_spend.csv,ed_lowest_during_pct,%,Lowest acute-phase quarter ED 4-hour %.
+top10_icu_ed_capacity_spend.csv,hospitals,number,"Total hospitals in the country (sum of health_system.hospitals_count). One value, no time dimension."
+top10_icu_ed_capacity_spend.csv,icu_change_pp,pp,During minus before (ED uses the lowest quarter).
+top10_icu_ed_capacity_spend.csv,ed_change_pp,pp,During minus before (ED uses the lowest quarter).
+top10_icu_ed_capacity_spend.csv,spend_change_pct,%,(during / before - 1) x 100.
+top10_icu_ed_capacity_spend.csv,f16_absorption_score_pct,%,"Finding 16. ABSORPTION SCORE = average of c_icu_pct, c_ed_pct and c_los_pct. Lower = the pandemic took less. Staff and spending are NOT included."
+top10_icu_ed_capacity_spend.csv,absorption_rating_1_to_10,1 to 10,"ABSORPTION RATING = 1 + 9 x (worst score - country score) / (worst score - best score), rounded to 1 decimal. 10 = best of the 32, 1 = weakest. Relative scale."
+top10_staff.csv,icu_shock_rank,rank,"Rank by ICU occupancy rise (finding 1), 1 = biggest rise. Table covers the top ten."
+top10_staff.csv,country_name,text,Country name.
+top10_staff.csv,income_group,text,"World Bank income group (original, from country.csv)."
+top10_staff.csv,vacancy_before,as named,Mean of the 2018 and 2019 survey values (population-weighted over regions).
+top10_staff.csv,vacancy_2020_acute,as named,"2020 survey (fieldwork Q4 2020, acute phase)."
+top10_staff.csv,vacancy_2021_recovery,as named,2021 survey (Recovery phase).
+top10_staff.csv,vacancy_2022_peak,as named,2022 survey. 2022 was the burnout peak year in every country.
+top10_staff.csv,vacancy_change_2020_vs_before,pp / index points,2020 survey minus the before value.
+top10_staff.csv,burnout_before,as named,Mean of the 2018 and 2019 survey values (population-weighted over regions).
+top10_staff.csv,burnout_2020_acute,as named,"2020 survey (fieldwork Q4 2020, acute phase)."
+top10_staff.csv,burnout_2021_recovery,as named,2021 survey (Recovery phase).
+top10_staff.csv,burnout_2022_peak,as named,2022 survey. 2022 was the burnout peak year in every country.
+top10_staff.csv,burnout_change_2020_vs_before,pp / index points,2020 survey minus the before value.
+top10_staff.csv,doctors_per_1000_before,as named,Mean of the 2018 and 2019 survey values (population-weighted over regions).
+top10_staff.csv,doctors_per_1000_2020_acute,as named,"2020 survey (fieldwork Q4 2020, acute phase)."
+top10_staff.csv,nurses_per_1000_before,as named,Mean of the 2018 and 2019 survey values (population-weighted over regions).
+top10_staff.csv,nurses_per_1000_2020_acute,as named,"2020 survey (fieldwork Q4 2020, acute phase)."
+top10_staff.csv,intl_recruit_pct_before,as named,Mean of the 2018 and 2019 survey values (population-weighted over regions).
+top10_staff.csv,intl_recruit_pct_2020_acute,as named,"2020 survey (fieldwork Q4 2020, acute phase)."
+hypothesis_results.csv,H,text,"Hypothesis results: hypothesis code, question, test used, sample size, test statistic, p-value, effect size or summary, threshold or window used, plain-language conclusion, p-value as text."
+hypothesis_results.csv,Question,text,"Hypothesis results: hypothesis code, question, test used, sample size, test statistic, p-value, effect size or summary, threshold or window used, plain-language conclusion, p-value as text."
+hypothesis_results.csv,Test,text,"Hypothesis results: hypothesis code, question, test used, sample size, test statistic, p-value, effect size or summary, threshold or window used, plain-language conclusion, p-value as text."
+hypothesis_results.csv,n,text,"Hypothesis results: hypothesis code, question, test used, sample size, test statistic, p-value, effect size or summary, threshold or window used, plain-language conclusion, p-value as text."
+hypothesis_results.csv,Statistic,text,"Hypothesis results: hypothesis code, question, test used, sample size, test statistic, p-value, effect size or summary, threshold or window used, plain-language conclusion, p-value as text."
+hypothesis_results.csv,p_value,text,"Hypothesis results: hypothesis code, question, test used, sample size, test statistic, p-value, effect size or summary, threshold or window used, plain-language conclusion, p-value as text."
+hypothesis_results.csv,Effect_size_or_summary,text,"Hypothesis results: hypothesis code, question, test used, sample size, test statistic, p-value, effect size or summary, threshold or window used, plain-language conclusion, p-value as text."
+hypothesis_results.csv,Cut_used,text,"Hypothesis results: hypothesis code, question, test used, sample size, test statistic, p-value, effect size or summary, threshold or window used, plain-language conclusion, p-value as text."
+hypothesis_results.csv,Conclusion,text,"Hypothesis results: hypothesis code, question, test used, sample size, test statistic, p-value, effect size or summary, threshold or window used, plain-language conclusion, p-value as text."
+hypothesis_results.csv,p_value_text,text,"Hypothesis results: hypothesis code, question, test used, sample size, test statistic, p-value, effect size or summary, threshold or window used, plain-language conclusion, p-value as text."
