@@ -1,12 +1,14 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   Activity,
   ArrowRight,
   ChevronRight,
+  Info,
   RotateCcw,
   Sparkles,
+  X,
 } from "lucide-react";
 import {
   buildActionPlan,
@@ -88,6 +90,15 @@ export default function CarePulseApp() {
   const [activeTab, setActiveTab] = useState<TabId>("radar");
   const [selectedNation, setSelectedNation] = useState<string>(DEFAULT_NATION);
   const [radarRiskFilter, setRadarRiskFilter] = useState<"All" | RiskLevel>("All");
+  const [showGuideModal, setShowGuideModal] = useState<boolean>(true);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowGuideModal(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   // Precompute Model 1 & Model 2 outputs across all 212 regions
   const enrichedRegions = useMemo(
@@ -274,7 +285,7 @@ export default function CarePulseApp() {
             })}
           </nav>
 
-          {/* Single-Nation Picker */}
+          {/* Single-Nation Picker + Info Modal Trigger */}
           <div className="flex items-center gap-2 shrink-0">
             <select
               aria-label="Select nation"
@@ -288,9 +299,95 @@ export default function CarePulseApp() {
                 </option>
               ))}
             </select>
+            <button
+              onClick={() => setShowGuideModal(true)}
+              aria-label="About prototype vs production"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors cursor-pointer"
+            >
+              <Info className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">About</span>
+            </button>
           </div>
         </div>
       </header>
+
+      {/* Welcome Modal: Target Users + Production vs. Prototype */}
+      {showGuideModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-[2px] p-4"
+          onClick={() => setShowGuideModal(false)}
+        >
+          <div
+            className="bg-white rounded-2xl border border-gray-200 shadow-xl max-w-lg w-full p-6 space-y-4 relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setShowGuideModal(false)}
+              aria-label="Close modal"
+              className="absolute top-4 right-4 p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-lg bg-[#D96B0F] flex items-center justify-center text-white">
+                <Activity className="w-4 h-4" />
+              </div>
+              <div>
+                <h2 className="text-base font-semibold text-gray-900">
+                  Welcome to CarePulse AI
+                </h2>
+                <p className="text-xs text-gray-500">
+                  10Alytics Hackathon 2026 · Team The Aces
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-3 text-xs text-gray-600 leading-relaxed">
+              <div className="p-3 rounded-xl bg-[#FFF8F1] border border-[#F5DEC6]">
+                <div className="font-semibold text-[#9A4707] mb-0.5">Who This Is Built For</div>
+                <p>
+                  <strong>Regional Health Operations &amp; Workforce Managers</strong>,{" "}
+                  <strong>Hospital Capacity Planners</strong>, and{" "}
+                  <strong>Ministry of Health Policy &amp; Procurement Officers</strong>.
+                </p>
+              </div>
+
+              <div className="p-3 rounded-xl bg-gray-50 border border-gray-100">
+                <div className="font-semibold text-gray-900 mb-0.5">
+                  In Production (Real-World Deployment)
+                </div>
+                <p>
+                  Connects directly to live national/regional hospital databases (HR vacancies,
+                  emergency wait logs, ICU occupancy, surgical waitlists) to calculate burnout
+                  forecasts and efficiency scores in real time and send early alerts 3&ndash;9
+                  months before annual surveys.
+                </p>
+              </div>
+
+              <div className="p-3 rounded-xl bg-gray-50 border border-gray-100">
+                <div className="font-semibold text-gray-900 mb-0.5">
+                  In This Hackathon Prototype
+                </div>
+                <p>
+                  Uses the competition&rsquo;s 2018&ndash;2024 synthetic dataset (32 nations, 212
+                  regions). Both tuned ML models run <strong>live in real time</strong>&mdash;pick
+                  any nation or adjust sliders in the Simulator to see instant model predictions.
+                </p>
+              </div>
+            </div>
+
+            <div className="pt-1 flex justify-end">
+              <button
+                onClick={() => setShowGuideModal(false)}
+                className="px-4 py-2 rounded-lg bg-[#D96B0F] hover:bg-[#B95708] text-white text-sm font-medium transition-colors cursor-pointer"
+              >
+                Explore CarePulse AI
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Main Content */}
       <main className="flex-1 max-w-5xl w-full mx-auto px-6 py-10 space-y-8">

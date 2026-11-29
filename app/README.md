@@ -9,18 +9,32 @@ Healthcare authorities across 32 countries and 212 regions face two operational 
 1. **Staff burnout is spotted too late:** Burnout is only measured once a year in Q4 staff surveys—after unfilled clinical jobs (*r* = +0.76) and emergency room bottlenecks (*r* = −0.70) have already locked in multi-year waiting lists (for example, the UK cleared only **8.5%** of its elective surgery surge vs. **98%–105%** in Germany and the Nordics).
 2. **Simple cost ratios mislead resource decisions:** Naive efficiency metrics (such as *ED performance per $1,000 spent*) are distorted by ~100× spending differences across income tiers, making it hard for leaders to tell whether extra funding is delivering care or being lost to operational strain and avoidable crisis procurement.
 
+## Target Users
+- **Primary Users:** Regional Health Authority Operations & Workforce Managers, and Hospital Capacity / HR Planners responsible for staffing, emergency flow, and routine surgery waiting lists.
+- **Secondary Users:** Ministry of Health / Government Policy Officers and Hospital Procurement Leads who allocate budgets and critical supply buffers across regions.
+
 ## Our Solution
-**CarePulse AI** is a minimalist web application for regional health managers and policy officers with three focused views:
-- **Overview & Risk Radar:** Flags regions heading toward extreme year-end staff burnout (`>= 69/100`) **3–9 months early** using Q1–Q3 hospital metrics.
-- **Regional Action Simulator:** Lets managers select any of the 212 regions, adjust plain-English operational levers (unfilled clinical jobs, emergency 4-hour performance, routine surgery wait time, ICU occupancy), and immediately preview the impact on year-end burnout plus tailored action priorities.
-- **Resource Efficiency Benchmark:** Compares countries fairly against peers with similar budgets, beds, and staffing—contrasting the peer-adjusted frontier against misleading unadjusted cost ratios.
+**CarePulse AI** is a minimalist web application with three focused views:
+- **Burnout Forecast:** Select any single nation (default: **Nigeria**) to forecast year-end staff burnout across all of its health regions **3–9 months early** using Q1–Q3 hospital metrics.
+- **Action Simulator:** Pick any region within that nation, adjust plain-English operational levers (unfilled clinical jobs, emergency 4-hour performance, routine surgery wait time, ICU occupancy), and immediately preview the live impact on year-end burnout plus tailored action priorities.
+- **Resource Efficiency:** Compare all 32 nations fairly against peers with similar budgets, beds, and staffing—using plain-English ratings alongside a toggle showing why unadjusted cost ratios mislead.
+
+---
+
+## Production Vision vs. Current Hackathon Prototype
+
+| Layer | How It Works in Production (Real-World Vision) | How This Hackathon Prototype Works Today |
+|---|---|---|
+| **Data Connection** | Connects directly via secure APIs/ETL to a Ministry of Health data warehouse or hospital Health Information Exchange (live HR vacancy feeds, ED wait logs, ICU occupancy, surgical waitlists). | Uses the competition's 2018–2024 synthetic dataset (`32` nations, `212` regions) packaged as `src/data/regions_data.json`. |
+| **ML Scoring** | Whenever new monthly or quarterly hospital data lands, `POST /api/predict` recalculates Burnout Forecasts and Peer Efficiency Scores in real time and pushes Red/Amber early-warning alerts to managers. | **Already 100% live in real time:** Both tuned ML models execute live in TypeScript—moving any Simulator slider runs the actual 120-tree GBDT model instantaneously. |
+| **Model Updates** | Automatically re-tunes and refreshes model weights annually after each Q4 staff survey to prevent drift. | Trained and tuned once on the 2018–2024 challenge dataset via 5-fold Country-Grouped Cross-Validation. |
 
 ---
 
 ## How the ML Models Were Built & Run in Pure Next.js / TypeScript
 
 ### 1. Python Training & Hyperparameter Tuning
-Both machine-learning models were trained and hyperparameter-tuned in Python directly on regional data extracted from `section1_formulas.xlsx` (`Date`, `Country`, `Fact`, and `Workforce` sheets) using **5-fold Country-Grouped Cross-Validation** (so no region from a validation country ever leaks into training):
+Both machine-learning models were trained and hyperparameter-tuned in Python directly on regional data extracted from `section1_formulas.xlsx` (`Date`, `Country`, `Fact`, and `Workforce` sheets) using **5-fold Country-Grouped Cross-Validation** (zero country leakage):
 
 - **Model 1 — Early-Warning Staff Burnout Predictor** (`N = 1,272` region-years, 11 Q1–Q3 & prior-year features):
   - Grid-searched Ridge, Polynomial-Interaction Ridge, Weighted kNN, Gradient Boosted Decision Trees (GBDT), Ensemble Blends, and L2 Logistic Regression.
@@ -35,7 +49,7 @@ Running a separate Python server alongside Next.js adds deployment friction, COR
 
 Because our tuned Python models consist purely of **decision-tree split thresholds** (GBDT) and **linear regression / logistic weights** (Ridge + Logistic), we serialized the exact trained `.pkl` artifacts into compact JSON files (`src/data/model1_burnout.json` — 128 KB; `src/data/model2_efficiency.json` — 29 KB) and implemented an exact, zero-dependency **TypeScript inference engine** (`src/lib/ml-engine.ts`) that reproduces the Python predictions identically:
 - **0 ms slider latency** in the browser during live demos.
-- **Server-side API route** also exposed at `POST /api/predict` (`src/app/api/predict/route.ts`).
+- **Server-side API route** also exposed at `POST /api/predict` (`src/app/api/predict/route.ts`) ready for live database integrations.
 - **One-click Vercel deployment** with zero backend infrastructure to manage.
 
 ---
@@ -59,7 +73,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 pnpm build
 pnpm start
 ```
-To deploy on Vercel, import the repository and set the **Root Directory** to `app`.
+To deploy on Vercel, import the repository, set **Root Directory** to `app`, and select **Framework Preset: Next.js**.
 
 ---
 
@@ -73,7 +87,7 @@ app/
 │   │   ├── layout.tsx             # Root layout & Inter typography
 │   │   └── page.tsx               # App entry page
 │   ├── components/
-│   │   └── CarePulseApp.tsx       # 3-tab minimalist UI (Radar, Simulator, Efficiency)
+│   │   └── CarePulseApp.tsx       # Minimalist UI + Welcome Modal + 3 Views
 │   ├── data/
 │   │   ├── model1_burnout.json    # Exported Python tuned GBDT + Logistic weights
 │   │   ├── model2_efficiency.json # Exported Python tuned Ridge + GBDT weights
