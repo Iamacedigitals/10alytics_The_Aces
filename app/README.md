@@ -1,4 +1,4 @@
-# CarePulse AI — Health Capacity, Burnout Early-Warning & Efficiency Copilot
+# Care Plus AI — Health Capacity, Burnout Early-Warning & Efficiency Copilot
 
 Built by **Team The Aces** for the **10Alytics Hackathon 2026 (Track 1: Health — Healthcare Capacity, Supplies and Waste)**.
 
@@ -7,14 +7,14 @@ Built by **Team The Aces** for the **10Alytics Hackathon 2026 (Track 1: Health �
 ## Problem Statement
 Healthcare authorities across 32 countries and 212 regions face two operational blind spots exposed by our data analysis:
 1. **Staff burnout is spotted too late:** Burnout is only measured once a year in Q4 staff surveys—after unfilled clinical jobs (*r* = +0.76) and emergency room bottlenecks (*r* = −0.70) have already locked in multi-year waiting lists (for example, the UK cleared only **8.5%** of its elective surgery surge vs. **98%–105%** in Germany and the Nordics).
-2. **Simple cost ratios mislead resource decisions:** Naive efficiency metrics (such as *ED performance per $1,000 spent*) are distorted by ~100× spending differences across income tiers, making it hard for leaders to tell whether extra funding is delivering care or being lost to operational strain and avoidable crisis procurement.
+2. **Simple cost ratios mislead resource decisions:** Naive efficiency metrics (such as *ED performance per $1,000 spent*) are distorted by over 400× spending differences across income tiers, making it hard for leaders to tell whether extra funding is delivering care or being lost to operational strain and avoidable crisis procurement.
 
 ## Target Users
 - **Primary Users:** Regional Health Authority Operations & Workforce Managers, and Hospital Capacity / HR Planners responsible for staffing, emergency flow, and routine surgery waiting lists.
 - **Secondary Users:** Ministry of Health / Government Policy Officers and Hospital Procurement Leads who allocate budgets and critical supply buffers across regions.
 
 ## Our Solution
-**CarePulse AI** is a minimalist web application with three focused views:
+**Care Plus AI** is a minimalist, mobile- and tablet-responsive web application with three focused views:
 - **Burnout Forecast:** Select any single nation (default: **Nigeria**) to forecast year-end staff burnout across all of its health regions **3–9 months early** using Q1–Q3 hospital metrics.
 - **Action Simulator:** Pick any region within that nation, adjust plain-English operational levers (unfilled clinical jobs, emergency 4-hour performance, routine surgery wait time, ICU occupancy), and immediately preview the live impact on year-end burnout plus tailored action priorities.
 - **Resource Efficiency:** Compare all 32 nations fairly against peers with similar budgets, beds, and staffing—using plain-English ratings alongside a toggle showing why unadjusted cost ratios mislead.
@@ -87,7 +87,7 @@ app/
 │   │   ├── layout.tsx             # Root layout & Inter typography
 │   │   └── page.tsx               # App entry page
 │   ├── components/
-│   │   └── CarePulseApp.tsx       # Minimalist UI + Welcome Modal + 3 Views
+│   │   └── CarePlusApp.tsx        # Responsive UI + Welcome Modal + 3 Views
 │   ├── data/
 │   │   ├── model1_burnout.json    # Exported Python tuned GBDT + Logistic weights
 │   │   ├── model2_efficiency.json # Exported Python tuned Ridge + GBDT weights

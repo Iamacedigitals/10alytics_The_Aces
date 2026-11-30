@@ -8,7 +8,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "CarePulse AI | 10Alytics Health Capacity & Burnout Copilot",
+  title: "Care Plus AI | 10Alytics Health Capacity & Burnout Copilot",
   description:
     "Early-warning staff burnout prediction and peer-adjusted resource efficiency platform built by Team The Aces for the 10Alytics Hackathon.",
 };

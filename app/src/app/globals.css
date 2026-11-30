@@ -7,6 +7,11 @@
   --canvas: #F8F9FA;
 }
 
+html,
+body {
+  overflow-x: hidden;
+}
+
 body {
   background-color: var(--canvas);
   color: #111827;
@@ -15,4 +20,5 @@ body {
 
 input[type="range"] {
   accent-color: #D96B0F;
+  height: 1.5rem;
 }

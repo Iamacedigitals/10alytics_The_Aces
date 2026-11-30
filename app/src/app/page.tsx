@@ -1,5 +1,5 @@
-import CarePulseApp from "@/components/CarePulseApp";
+import CarePlusApp from "@/components/CarePlusApp";
 
 export default function HomePage() {
-  return <CarePulseApp />;
+  return <CarePlusApp />;
 }
