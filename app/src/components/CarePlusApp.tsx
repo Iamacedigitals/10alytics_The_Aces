@@ -280,7 +280,7 @@ export default function CarePlusApp() {
               <Activity className="w-4 h-4" />
             </div>
             <span className="font-semibold text-[15px] tracking-tight text-gray-900 whitespace-nowrap">
-              Care Plus <span className="text-[#D96B0F]">AI</span>
+              CarePlus <span className="text-[#D96B0F]">AI</span>
             </span>
           </div>
 
@@ -380,7 +380,7 @@ export default function CarePlusApp() {
               </div>
               <div>
                 <h2 className="text-base font-semibold text-gray-900">
-                  Welcome to Care Plus AI
+                  Welcome to CarePlus AI
                 </h2>
                 <p className="text-xs text-gray-500">
                   10Alytics Hackathon 2026 · Team The Aces
@@ -427,7 +427,7 @@ export default function CarePlusApp() {
                 onClick={() => setShowGuideModal(false)}
                 className="w-full sm:w-auto px-4 py-2.5 sm:py-2 rounded-lg bg-[#D96B0F] hover:bg-[#B95708] text-white text-sm font-medium transition-colors cursor-pointer"
               >
-                Explore Care Plus AI
+                Explore CarePlus AI
               </button>
             </div>
           </div>
@@ -1159,7 +1159,7 @@ export default function CarePlusApp() {
             Simulated challenge dataset · Supplies &amp; waste are not directly measured.
           </span>
           <span>
-            Care Plus AI · Tuned GBDT &amp; Ridge (AUC {MODEL_METRICS.m1.auc.toFixed(2)})
+            CarePlus AI · Tuned GBDT &amp; Ridge (AUC {MODEL_METRICS.m1.auc.toFixed(2)})
           </span>
         </div>
       </footer>

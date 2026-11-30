@@ -1,11 +1,11 @@
 
-# CarePulse AI — Healthcare Capacity, Burnout Early-Warning & Efficiency Copilot
+# CarePlus AI — Healthcare Capacity, Burnout Early-Warning & Efficiency Copilot
 
 > **Team:** The Aces  
 > **Competition:** 10Alytics Hackathon 2026  
 > **Track:** Track 1 — Health: Healthcare Capacity, Supplies and Waste
 
-CarePulse AI is a healthcare-system analytics and decision-support prototype designed to help regional health operations and workforce managers identify burnout risk earlier, explore operational interventions, and benchmark health-system performance against resource peers.
+CarePlus AI is a healthcare-system analytics and decision-support prototype designed to help regional health operations and workforce managers identify burnout risk earlier, explore operational interventions, and benchmark health-system performance against resource peers.
 
 The repository combines exploratory and comparative analysis, Power BI dashboards, CSV handoffs, trained machine-learning models, and a Next.js application that brings model predictions and scenario simulation into an interactive interface.
 
@@ -39,11 +39,11 @@ The repository combines exploratory and comparative analysis, Power BI dashboard
 
 # 1. Project Overview
 
-**CarePulse AI** is an analytical and predictive decision-support platform developed to explore healthcare capacity, workforce burnout, and resource efficiency.
+**CarePlus AI** is an analytical and predictive decision-support platform developed to explore healthcare capacity, workforce burnout, and resource efficiency.
 
 Healthcare systems operate under interconnected constraints involving workforce availability, emergency department performance, elective-care backlogs, inpatient capacity, expenditure, and patient demand.
 
-CarePulse AI approaches these challenges through two complementary analytical and machine-learning workstreams:
+CarePlus AI approaches these challenges through two complementary analytical and machine-learning workstreams:
 
 ### 1. Healthcare Workforce Burnout Prediction
 
@@ -86,7 +86,7 @@ These indicators are interconnected. For example, sustained operational pressure
 
 Similarly, healthcare systems with comparable expenditure may achieve different operational outcomes because of differences in staffing, infrastructure, and available resources.
 
-CarePulse AI explores how analytical methods and machine learning can help identify these patterns and provide additional information for healthcare planning.
+CarePlus AI explores how analytical methods and machine learning can help identify these patterns and provide additional information for healthcare planning.
 
 ---
 
@@ -125,7 +125,7 @@ For example, two countries may spend similar amounts per capita but have substan
 
 Consequently, evaluating performance using simple expenditure-to-outcome ratios may fail to account for differences in available resources.
 
-CarePulse AI addresses this challenge through peer-adjusted performance modelling.
+CarePlus AI addresses this challenge through peer-adjusted performance modelling.
 
 ---
 
@@ -147,7 +147,7 @@ The project aims to:
 
 # 5. Proposed Solution
 
-CarePulse AI combines descriptive analytics, predictive modelling, and interactive scenario exploration.
+CarePlus AI combines descriptive analytics, predictive modelling, and interactive scenario exploration.
 
 The solution consists of three primary application modules.
 
@@ -184,7 +184,7 @@ Actual outcomes are then compared against model predictions to produce a peer-ad
 
 # 6. Target Users
 
-CarePulse AI is primarily designed for stakeholders involved in healthcare planning and resource management.
+CarePlus AI is primarily designed for stakeholders involved in healthcare planning and resource management.
 
 ### Primary Users
 
@@ -369,7 +369,7 @@ The purpose is to investigate differences in how healthcare systems absorbed ope
 
 # 9. Machine Learning Models
 
-CarePulse AI incorporates two primary machine-learning models.
+CarePlus AI incorporates two primary machine-learning models.
 
 ## 9.1 Model 1 — Early-Warning Staff Burnout Predictor
 
@@ -528,7 +528,7 @@ They do not establish that the models will achieve equivalent performance on rea
 
 # 11. Application Architecture
 
-CarePulse AI uses a Next.js application with a TypeScript-based machine-learning inference engine.
+CarePlus AI uses a Next.js application with a TypeScript-based machine-learning inference engine.
 
 The Python modelling workflow produces trained models and exported model parameters.
 

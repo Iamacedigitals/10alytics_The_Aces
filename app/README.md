@@ -1,4 +1,4 @@
-# Care Plus AI — Health Capacity, Burnout Early-Warning & Efficiency Copilot
+# CarePlus AI — Health Capacity, Burnout Early-Warning & Efficiency Copilot
 
 Built by **Team The Aces** for the **10Alytics Hackathon 2026 (Track 1: Health — Healthcare Capacity, Supplies and Waste)**.
 
@@ -14,7 +14,7 @@ Healthcare authorities across 32 countries and 212 regions face two operational 
 - **Secondary Users:** Ministry of Health / Government Policy Officers and Hospital Procurement Leads who allocate budgets and critical supply buffers across regions.
 
 ## Our Solution
-**Care Plus AI** is a minimalist, mobile- and tablet-responsive web application with three focused views:
+**CarePlus AI** is a minimalist, mobile- and tablet-responsive web application with three focused views:
 - **Burnout Forecast:** Select any single nation (default: **Nigeria**) to forecast year-end staff burnout across all of its health regions **3–9 months early** using Q1–Q3 hospital metrics.
 - **Action Simulator:** Pick any region within that nation, adjust plain-English operational levers (unfilled clinical jobs, emergency 4-hour performance, routine surgery wait time, ICU occupancy), and immediately preview the live impact on year-end burnout plus tailored action priorities.
 - **Resource Efficiency:** Compare all 32 nations fairly against peers with similar budgets, beds, and staffing—using plain-English ratings alongside a toggle showing why unadjusted cost ratios mislead.
